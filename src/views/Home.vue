@@ -45,44 +45,48 @@
             :md="8"
             :lg="6"
           >
-            <el-card class="pet-card card-hover" @click="goToDetail(pet.id)">
-              <div class="card-image-wrapper">
-                <img :src="pet.image" :alt="pet.name" class="card-image" />
-                <div class="favorite-btn" @click.stop="handleFavorite(pet.id)">
-                  <el-icon :size="20" :color="isFavorite(pet.id) ? '#F56C6C' : '#fff'">
-                    <Star :fill="isFavorite(pet.id) ? '#F56C6C' : 'none'" />
-                  </el-icon>
-                </div>
-                <div class="pet-type-tag">
-                  {{ pet.type === 'cat' ? '🐱 猫咪' : '🐶 狗狗' }}
-                </div>
+            <router-link :to="{ name: 'PetDetail', params: { id: pet.id } }" class="pet-card-link">
+              <div class="pet-card-wrapper card-hover">
+                <el-card class="pet-card">
+                  <div class="card-image-wrapper">
+                    <img :src="pet.image" :alt="pet.name" class="card-image" />
+                    <div class="favorite-btn" @click.stop.prevent="handleFavorite(pet.id)">
+                      <el-icon :size="20" :color="isFavorite(pet.id) ? '#F56C6C' : '#fff'">
+                        <Star :fill="isFavorite(pet.id) ? '#F56C6C' : 'none'" />
+                      </el-icon>
+                    </div>
+                    <div class="pet-type-tag">
+                      {{ pet.type === 'cat' ? '🐱 猫咪' : '🐶 狗狗' }}
+                    </div>
+                  </div>
+                  <div class="card-content">
+                    <div class="pet-header">
+                      <h3 class="pet-name">{{ pet.name }}</h3>
+                      <el-tag :type="pet.gender === '公' ? 'primary' : 'danger'" size="small">
+                        {{ pet.gender }}
+                      </el-tag>
+                    </div>
+                    <p class="pet-breed">{{ pet.breed }} · {{ pet.age }}</p>
+                    <div class="pet-tags">
+                      <el-tag
+                        v-for="(tag, index) in pet.personality.slice(0, 3)"
+                        :key="index"
+                        size="small"
+                        type="info"
+                        effect="plain"
+                        class="personality-tag"
+                      >
+                        {{ tag }}
+                      </el-tag>
+                    </div>
+                    <div class="pet-location">
+                      <el-icon size="14"><Location /></el-icon>
+                      <span>{{ pet.location }}</span>
+                    </div>
+                  </div>
+                </el-card>
               </div>
-              <div class="card-content">
-                <div class="pet-header">
-                  <h3 class="pet-name">{{ pet.name }}</h3>
-                  <el-tag :type="pet.gender === '公' ? 'primary' : 'danger'" size="small">
-                    {{ pet.gender }}
-                  </el-tag>
-                </div>
-                <p class="pet-breed">{{ pet.breed }} · {{ pet.age }}</p>
-                <div class="pet-tags">
-                  <el-tag
-                    v-for="(tag, index) in pet.personality.slice(0, 3)"
-                    :key="index"
-                    size="small"
-                    type="info"
-                    effect="plain"
-                    class="personality-tag"
-                  >
-                    {{ tag }}
-                  </el-tag>
-                </div>
-                <div class="pet-location">
-                  <el-icon size="14"><Location /></el-icon>
-                  <span>{{ pet.location }}</span>
-                </div>
-              </div>
-            </el-card>
+            </router-link>
           </el-col>
         </el-row>
 
@@ -110,10 +114,6 @@ function handleSearch() {
 
 function handleCategoryChange(category) {
   setCategory(category)
-}
-
-function goToDetail(id) {
-  router.push(`/pet/${id}`)
 }
 
 function handleFavorite(id) {
@@ -178,11 +178,24 @@ function handleFavorite(id) {
   }
 }
 
-.pet-card {
+.pet-card-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.pet-card-wrapper {
   border-radius: 12px;
   overflow: hidden;
   cursor: pointer;
+  display: block;
+}
+
+.pet-card {
+  border-radius: 12px;
+  overflow: hidden;
   border: none;
+  height: 100%;
 
   :deep(.el-card__body) {
     padding: 0;
@@ -203,7 +216,7 @@ function handleFavorite(id) {
   transition: transform 0.3s ease;
 }
 
-.pet-card:hover .card-image {
+.pet-card-wrapper:hover .card-image {
   transform: scale(1.05);
 }
 

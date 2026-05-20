@@ -148,6 +148,7 @@ export const usePetStore = defineStore('pet', () => {
   ])
 
   const favorites = ref(JSON.parse(localStorage.getItem('petFavorites') || '[]'))
+  const adoptionApplications = ref(JSON.parse(localStorage.getItem('adoptionApplications') || '[]'))
 
   const currentCategory = ref('all')
   const searchKeyword = ref('')
@@ -170,6 +171,13 @@ export const usePetStore = defineStore('pet', () => {
 
   const favoritePets = computed(() => {
     return pets.value.filter(pet => favorites.value.includes(pet.id))
+  })
+
+  const applicationList = computed(() => {
+    return adoptionApplications.value.map(app => ({
+      ...app,
+      pet: pets.value.find(p => p.id === app.petId)
+    })).filter(app => app.pet)
   })
 
   function setCategory(category) {
@@ -198,18 +206,79 @@ export const usePetStore = defineStore('pet', () => {
     return favorites.value.includes(petId)
   }
 
+  function submitApplication(applicationData) {
+    const newApplication = {
+      id: Date.now(),
+      petId: applicationData.petId,
+      applicantInfo: {
+        name: applicationData.name,
+        phone: applicationData.phone,
+        email: applicationData.email,
+        city: applicationData.city,
+        housingType: applicationData.housingType,
+        hasExperience: applicationData.hasExperience,
+        hasOtherPets: applicationData.hasOtherPets,
+        dailyTime: applicationData.dailyTime,
+        reason: applicationData.reason,
+        commitment: applicationData.commitment
+      },
+      status: 'pending',
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString()
+    }
+    adoptionApplications.value.unshift(newApplication)
+    localStorage.setItem('adoptionApplications', JSON.stringify(adoptionApplications.value))
+    return newApplication
+  }
+
+  function getApplicationById(id) {
+    return adoptionApplications.value.find(app => app.id === parseInt(id))
+  }
+
+  function hasAppliedForPet(petId) {
+    return adoptionApplications.value.some(app => app.petId === parseInt(petId))
+  }
+
+  function cancelApplication(applicationId) {
+    const index = adoptionApplications.value.findIndex(app => app.id === applicationId)
+    if (index > -1) {
+      adoptionApplications.value.splice(index, 1)
+      localStorage.setItem('adoptionApplications', JSON.stringify(adoptionApplications.value))
+      return true
+    }
+    return false
+  }
+
+  function updateApplicationStatus(applicationId, status) {
+    const app = adoptionApplications.value.find(app => app.id === applicationId)
+    if (app) {
+      app.status = status
+      app.updatedAt = new Date().toISOString()
+      localStorage.setItem('adoptionApplications', JSON.stringify(adoptionApplications.value))
+      return true
+    }
+    return false
+  }
+
   return {
     pets,
     categories,
     favorites,
+    adoptionApplications,
     currentCategory,
     searchKeyword,
     filteredPets,
     favoritePets,
+    applicationList,
     setCategory,
     setSearchKeyword,
     getPetById,
     toggleFavorite,
-    isFavorite
+    isFavorite,
+    submitApplication,
+    getApplicationById,
+    hasAppliedForPet,
+    cancelApplication,
+    updateApplicationStatus
   }
 })

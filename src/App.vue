@@ -9,6 +9,7 @@
         <nav class="nav-menu">
           <span class="nav-item" @click="$router.push('/')">首页</span>
           <span class="nav-item" @click="$router.push('/favorites')">我的收藏</span>
+          <span class="nav-item" @click="$router.push('/my-applications')">我的申请</span>
         </nav>
       </div>
     </el-header>

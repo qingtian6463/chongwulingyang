@@ -40,11 +40,11 @@
                   <span>年龄：{{ pet.age }}</span>
                 </div>
                 <div class="info-item">
-                  <el-icon color="#E6A23C"><Brush /></el-icon>
+                  <el-icon color="#E6A23C"><Picture /></el-icon>
                   <span>颜色：{{ pet.color }}</span>
                 </div>
                 <div class="info-item">
-                  <el-icon color="#67C23A"><Scale /></el-icon>
+                  <el-icon color="#67C23A"><Goods /></el-icon>
                   <span>体重：{{ pet.weight }}</span>
                 </div>
                 <div class="info-item">
@@ -98,7 +98,7 @@
                   class="adopt-btn"
                   @click="goToAdoptForm"
                 >
-                  <el-icon><Heart /></el-icon>
+                  <el-icon><User /></el-icon>
                   申请领养
                 </el-button>
                 <el-button
@@ -130,12 +130,12 @@ import {
   ArrowLeft,
   Star,
   Calendar,
-  Brush,
-  Scale,
+  Picture,
+  Goods,
   Location,
   CircleCheck,
   CircleClose,
-  Heart
+  User
 } from '@element-plus/icons-vue'
 
 const route = useRoute()

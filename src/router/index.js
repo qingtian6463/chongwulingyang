@@ -20,6 +20,11 @@ const routes = [
     path: '/favorites',
     name: 'Favorites',
     component: () => import('@/views/Favorites.vue')
+  },
+  {
+    path: '/my-applications',
+    name: 'MyApplications',
+    component: () => import('@/views/MyApplications.vue')
   }
 ]
 
